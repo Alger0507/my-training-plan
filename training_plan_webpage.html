@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>训练计划 · 动作库</title>
+<style>
+:root{--bg:#f3f5f6;--card:#fff;--ink:#172321;--muted:#818b8a;--green:#267d68;--mint:#e8f4ef;--gold:#d7ad43;--line:#e4e8e8;--red:#ed4052;--blue:#526b8d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink)}
+.app{max-width:900px;margin:0 auto;padding:26px 22px 60px}.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px}.brand{font-size:14px;color:var(--muted);letter-spacing:2px}.top h1{font-size:27px;margin:4px 0 0;font-weight:800}.top-actions{display:flex;gap:10px}
+button{font:inherit;cursor:pointer;border:0}.primary{background:#267d68;color:white;padding:11px 16px;border-radius:13px;font-weight:700}.ghost{background:white;border:1px solid var(--line);color:#4d625d;padding:10px 14px;border-radius:12px}
+.section{margin-top:28px}.section-head{display:flex;align-items:center;justify-content:space-between;margin:0 2px 14px}.section-head h2{font-size:23px;margin:0;font-weight:800}.count{color:var(--muted);font-size:15px}.cards{display:grid;gap:12px}.exercise{background:var(--card);border:1px solid var(--line);border-radius:23px;padding:17px 18px;display:grid;grid-template-columns:62px minmax(0,1fr) auto;gap:14px;align-items:center;box-shadow:0 1px 1px #17232105;min-height:145px}
+.spine{width:62px;height:62px;border-radius:19px;background:var(--mint);display:grid;place-items:center;color:var(--green);font-size:30px;font-weight:800}.spine svg{width:31px;height:43px}
+.info{min-width:0}.name-line{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.name{font-size:22px;font-weight:800;letter-spacing:.2px}.level-mark{font-size:14px;letter-spacing:1px;color:#286b55;background:#e9f4ee;padding:4px 9px;border-radius:9px;font-weight:800}.level-mark.blue{background:#e9edf5;color:var(--blue)}.level-mark.gold{background:#fbf2d9;color:#a47a1d}
+.status{width:17px;height:17px;border-radius:50%;background:#39c47d;box-shadow:0 0 0 5px #39c47d22,0 0 14px #39c47d88}.status.yellow{background:#f5cf55;box-shadow:0 0 0 5px #f5cf5525,0 0 14px #f5cf5590}
+.details{display:flex;align-items:center;gap:9px;margin-top:9px;color:var(--green);font-size:19px;font-weight:750;flex-wrap:wrap}.lv{font-size:15px;color:#61746d;background:#edf2f0;padding:3px 7px;border-radius:6px}.progress{display:flex;gap:5px;margin-top:13px;max-width:470px}.seg{height:9px;border-radius:10px;background:#e6e9e9;flex:1;min-width:13px}.seg.done{background:var(--gold)}.seg.current{background:#72b49d}
+.actions{display:flex;align-items:center;gap:12px}.source{width:66px;height:78px;border-radius:17px;background:#fce9ed;color:#bd6377;display:flex;align-items:center;justify-content:center;text-align:center;font-size:15px;line-height:1.2;font-weight:800;position:relative}.source:before{content:"+";position:absolute;top:5px;right:8px;font-size:20px}.source.solid{background:var(--red);color:white}.source.solid:before{content:""}
+.icon-btn{background:transparent;color:#87918f;font-size:27px;line-height:1;padding:3px}.icon-btn.fav{font-size:29px;color:#b85c79}.icon-btn.active{color:#b85c79}.delete{font-size:25px}
+.locked{opacity:.62;background:#fafbfb}.lock{background:#eef1f1;color:#8c9996;font-size:28px}
+.toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.filter{padding:8px 13px;border-radius:20px;background:white;border:1px solid var(--line);color:#61706c;font-size:14px}.filter.active{background:#e4f1eb;color:#236e59;border-color:#cfe4d9}
+.modal-backdrop{position:fixed;inset:0;background:#17232166;display:none;align-items:center;justify-content:center;padding:18px;z-index:5}.modal-backdrop.show{display:flex}.modal{background:white;border-radius:22px;padding:23px;width:min(440px,100%);box-shadow:0 18px 60px #0002}.modal h3{margin:0 0 18px;font-size:21px}.field{display:grid;gap:6px;margin:12px 0;color:#53615d;font-size:14px}.field input,.field select{width:100%;border:1px solid #dce3e0;border-radius:11px;padding:11px 12px;font:inherit;color:#172321;background:white}.modal-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:20px}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#203b34;color:white;padding:11px 17px;border-radius:30px;opacity:0;pointer-events:none;transition:.2s}.toast.show{opacity:1}
+@media(max-width:600px){.app{padding:22px 14px 42px}.top h1{font-size:24px}.exercise{grid-template-columns:48px minmax(0,1fr) auto;gap:10px;padding:14px 12px;min-height:128px;border-radius:19px}.spine{width:48px;height:52px;border-radius:15px}.spine svg{width:26px;height:36px}.name{font-size:19px}.details{font-size:16px;gap:6px}.lv{font-size:13px}.source{width:56px;height:67px;font-size:13px}.actions{gap:5px}.icon-btn{font-size:23px}.delete{font-size:22px}.section-head h2{font-size:21px}.count{font-size:14px}.progress{gap:4px}.seg{height:8px}}
+@media(max-width:390px){.exercise{grid-template-columns:42px minmax(0,1fr) auto;gap:8px}.spine{width:42px;height:46px}.source{width:48px;height:60px}.actions{gap:2px}.name{font-size:17px}.details{font-size:15px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div><div class="brand">MY TRAINING PLAN</div><h1>训练动作库</h1></div>
+    <div class="top-actions"><button class="ghost" id="resetBtn">恢复示例</button><button class="primary" id="addBtn">＋ 添加动作</button></div>
+  </header>
+  <div class="toolbar">
+    <button class="filter active" data-filter="全部">全部动作</button>
+    <button class="filter" data-filter="稳定与耐力">稳定与耐力</button>
+    <button class="filter" data-filter="功能负荷">功能负荷</button>
+    <button class="filter" data-filter="收藏">我的收藏</button>
+  </div>
+  <main id="list"></main>
+</div>
+<div class="modal-backdrop" id="modalBackdrop">
+ <div class="modal">
+  <h3 id="modalTitle">添加训练动作</h3>
+  <form id="exerciseForm">
+   <label class="field">动作名称<input id="fName" required placeholder="例如：平板支撑"></label>
+   <label class="field">所属分类<select id="fCategory"><option>稳定与耐力</option><option>功能负荷</option></select></label>
+   <label class="field">训练等级<select id="fLevel"><option>LV1</option><option>LV2</option><option>LV3</option><option>LV4</option></select></label>
+   <label class="field">训练安排<input id="fDose" required placeholder="例如：2 组 × 30 秒"></label>
+   <label class="field">进度（已完成阶段）<input id="fProgress" type="number" min="0" max="10" value="1"></label>
+   <div class="modal-actions"><button type="button" class="ghost" id="cancelBtn">取消</button><button class="primary" type="submit">保存动作</button></div>
+  </form>
+ </div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const initial = [
+ {id:1,category:"稳定与耐力",name:"双腿臀桥",level:"LV2",dose:"3 组 × 22 次",progress:2,total:7,mark:"◆◆◆",source:true,fav:true},
+ {id:2,category:"稳定与耐力",name:"简化死虫式",level:"LV2",dose:"3 组 × 11 次/侧",progress:2,total:5,mark:"◆◆◆",source:false,fav:false},
+ {id:3,category:"稳定与耐力",name:"鸟狗式",level:"LV2",dose:"2 组 × 12 次/侧",progress:2,total:7,mark:"◆◆◆",source:true,fav:false},
+ {id:4,category:"稳定与耐力",name:"侧桥进阶",level:"LV2",dose:"2 组 × 20 秒/侧",progress:2,total:8,mark:"◆◆◆",source:true,fav:false},
+ {id:5,category:"稳定与耐力",name:"平板支撑",level:"LV2",dose:"2 组 × 35 秒",progress:2,total:7,mark:"◆◆◆",source:false,fav:false},
+ {id:6,category:"稳定与耐力",name:"四足支撑控制",level:"LV4",dose:"2 组 × 35 秒",progress:4,total:9,mark:"◆◆◇",source:true,fav:true},
+ {id:7,category:"功能负荷",name:"站姿抗旋转推举",level:"LV3",dose:"侧桥进阶 · LV3",progress:0,total:4,mark:"◆◆◇",source:false,fav:false,locked:true},
+ {id:8,category:"功能负荷",name:"单腿平衡",level:"LV1",dose:"2 组 × 20 秒/侧",progress:1,total:6,mark:"",source:false,fav:false},
+ {id:9,category:"功能负荷",name:"侧向负重",level:"LV1",dose:"2 组 × 12 次/侧",progress:1,total:6,mark:"",source:true,fav:false}
+];
+let exercises = JSON.parse(localStorage.getItem("training-demo") || "null") || initial;
+let filter="全部", editing=null;
+const list=document.getElementById("list"), backdrop=document.getElementById("modalBackdrop"), form=document.getElementById("exerciseForm");
+const spineIcon='<svg viewBox="0 0 32 44" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><path d="M16 4c-5 4 5 5 0 9s5 5 0 9 5 5 0 9 5 5 0 9"/><path d="M11 8l9 1M10 17l11 1M11 26l9 1M10 35l10 1"/></svg>';
+function save(){localStorage.setItem("training-demo",JSON.stringify(exercises));}
+function render(){
+ list.innerHTML="";
+ const categories=filter==="全部"?["稳定与耐力","功能负荷"]:[filter==="收藏"?"稳定与耐力":filter];
+ categories.forEach(cat=>{
+  let items=exercises.filter(x=>x.category===cat && (filter!=="收藏"||x.fav));
+  if(!items.length)return;
+  const section=document.createElement("section");section.className="section";
+  section.innerHTML=`<div class="section-head"><h2>${cat}</h2><span class="count">${items.length} 项可练</span></div><div class="cards"></div>`;
+  const cards=section.querySelector(".cards");
+  items.forEach(x=>{
+   const card=document.createElement("article");card.className="exercise"+(x.locked?" locked":"");
+   const segments=Array.from({length:x.total},(_,i)=>`<span class="seg ${i<x.progress?(i===x.progress-1&&x.progress>1?"current":"done"):""}"></span>`).join("");
+   card.innerHTML=`<div class="spine ${x.locked?"lock":""}">${x.locked?"♙":spineIcon}</div>
+    <div class="info"><div class="name-line"><span class="name">${x.name}</span>${x.mark?`<span class="level-mark ${x.level==="LV4"?"blue":""}">${x.mark}</span>`:`<span class="status ${x.progress===0?"yellow":""}"></span>`}</div>
+    <div class="details">${x.locked?"":`<span class="lv">${x.level}</span>`}<span>${x.dose}</span></div>
+    <div class="progress">${segments}</div></div>
+    <div class="actions"><div class="source ${x.source?"solid":""}">小红书</div><button class="icon-btn ${x.fav?"fav active":""}" title="收藏" data-act="fav" data-id="${x.id}">${x.fav?"♥":"♡"}</button><button class="icon-btn delete" title="删除" data-act="delete" data-id="${x.id}">×</button></div>`;
+   cards.appendChild(card);
+  });
+  list.appendChild(section);
+ });
+ if(!list.children.length)list.innerHTML='<p style="color:#87918f;text-align:center;padding:36px">这里还没有动作，点击右上角添加吧。</p>';
+}
+function openModal(item=null){
+ editing=item?item.id:null;document.getElementById("modalTitle").textContent=item?"编辑训练动作":"添加训练动作";
+ document.getElementById("fName").value=item?.name||"";document.getElementById("fCategory").value=item?.category||"稳定与耐力";
+ document.getElementById("fLevel").value=item?.level||"LV1";document.getElementById("fDose").value=item?.dose||"";
+ document.getElementById("fProgress").value=item?.progress??1;backdrop.classList.add("show");
+}
+function toast(msg){const t=document.getElementById("toast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),1800)}
+document.getElementById("addBtn").onclick=()=>openModal();
+document.getElementById("cancelBtn").onclick=()=>backdrop.classList.remove("show");
+backdrop.onclick=e=>{if(e.target===backdrop)backdrop.classList.remove("show")};
+form.onsubmit=e=>{e.preventDefault();const data={name:document.getElementById("fName").value.trim(),category:document.getElementById("fCategory").value,level:document.getElementById("fLevel").value,dose:document.getElementById("fDose").value.trim(),progress:Math.max(0,Math.min(10,+document.getElementById("fProgress").value||0)),total:7,mark:"",source:false,fav:false};
+ if(editing){exercises=exercises.map(x=>x.id===editing?{...x,...data,locked:false}:x)}else{data.id=Date.now();exercises.push(data)}
+ save();render();backdrop.classList.remove("show");toast("动作已保存");};
+list.onclick=e=>{const b=e.target.closest("button[data-act]");if(!b)return;const id=+b.dataset.id,act=b.dataset.act;
+ if(act==="fav"){exercises=exercises.map(x=>x.id===id?{...x,fav:!x.fav}:x);save();render()}
+ if(act==="delete"){if(confirm("确定删除这个训练动作吗？")){exercises=exercises.filter(x=>x.id!==id);save();render();toast("已删除")}}
+};
+list.ondblclick=e=>{const card=e.target.closest(".exercise");if(!card)return;const title=card.querySelector(".name")?.textContent;const item=exercises.find(x=>x.name===title);if(item)openModal(item)};
+document.querySelectorAll(".filter").forEach(b=>b.onclick=()=>{filter=b.dataset.filter;document.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x===b));render()});
+document.getElementById("resetBtn").onclick=()=>{if(confirm("恢复为初始示例数据？这会覆盖你当前的修改。")){exercises=JSON.parse(JSON.stringify(initial));save();filter="全部";document.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x.dataset.filter==="全部"));render();toast("示例已恢复")}};
+render();
+</script>
+</body>
+</html>
